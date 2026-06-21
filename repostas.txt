@@ -1,0 +1,28 @@
+1. Qual foi a maior taxa de aquisição obtida?
+
+R: Sem o filtro a maior taxa de aquisição obtida foi 471.5 Hz
+
+2. Qual foi a taxa de aquisição após a inclusão do filtro FIR?
+
+R:  Após o Filtro a Maior taxa se torna 403.42 Hz
+
+3. O filtro impactou o desempenho do sistema?
+
+R: Sim, o filtro fez com que a frequência de aquisição caísse em 70 Hz quase.
+
+4. O sistema de Logging conseguiu transmitir todos os dados?
+
+R: Não, a frequência que havia sido definida no código do zephyr foi 1000 Hz, o fato da frequência calculada no timestamp ter dado 471.5/403.42 Hz indica que para ambos os casos(com e sem filtro), houve acúmulo de dados.
+
+5. Em qual situação houve perda de mensagens?
+
+R: Ocorre perda de mensagens quando a fila com 32 dados fica cheia, isso acontece em ambos os casos.
+
+6. O gargalo do sistema foi o processamento ou a comunicação?
+
+R: Nesse caso, o fator limitante foi a própria taxa de amostragem do acelerômetro, que está entre 400-1000 Hz, embora também haja gargalo devido às operações do filtro, conforme já discutido anteriormente.
+
+7. Qual configuração apresentou o melhor compromisso entre qualidade do sinal e taxa de aquisição?
+
+R: A versão com filtro, embora tenha perdas, elas são toleráveis frente à suavização das curvas e capacidade de eliminação de ruídos que ele fornece.
+
